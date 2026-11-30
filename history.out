@@ -1,0 +1,177 @@
+    1  ping -c 4 8.8.8.8
+    2  ping -c 4 8.8.8.8 > ping.out
+    3  sudo dnf install nginx
+    4  sudo dnf install libcap-ng-utils
+    5  dnf download tcpdump --destdir /tmp
+    6  sudo rpm -ivh /tmp/tcpdump-*.rpm
+    7  dnf history > dnf.out
+    8  clear
+    9  lsblk
+   10  sudo fdisk /dev/vdb
+   11  lsblk
+   12  sudo mkfs.ext4 -L MEPHI_WEB /dev/vdb1
+   13  lsblk -f
+   14  clear
+   15  sudo mkdir -p /mephi-web
+   16  ls -ld /mephi-web
+   17  echo 'LABEL=MEPHI_WEB  /mephi-web  ext4  defaults  0  0' | sudo tee -a /etc/fstab
+   18  sudo findmnt --verify
+   19  cat /etc/fstab
+   20  sudo mount /mephi-web
+   21  df -h /mephi-web
+   22  sudo touch /mephi-web/test.txt
+   23  echo "Тестовая запись" | sudo tee /mephi-web/test.txt
+   24  cat /mephi-web/test.txt
+   25  sudo rm /mephi-web/test.txt
+   26  sudo systemctl start nginx
+   27  sudo systemctl enable nginx
+   28  sudo systemctl status nginx
+   29  curl -I http://localhost
+   30  sudo firewall-cmd --permanent --add-service=http
+   31  sudo journalctl -u nginx -b > journalctl.out
+   32  cat journalctl.out 
+   33  sudo journalctl -u nginx -f
+   34  sudo groupadd mephi-devs
+   35  sudo useradd -u 5501 -G mephi-devs user1
+   36  sudo useradd -u 5502 -G mephi-devs user2
+   37  sudo useradd -u 5503 -G mephi-devs user3
+   38  id user1
+   39  id user2
+   40  id user3
+   41  sudo groupadd -g 4444 curators
+   42  sudo useradd -G curators curator1
+   43  sudo useradd -G curators curator2
+   44  id curator1
+   45  id curator2
+   46  sudo mkdir -p /data/mephi-2026
+   47  sudo chown user1:mephi-devs /data/mephi-2026
+   48  sudo chmod 2770 /data/mephi-2026
+   49  ls -ld /data/mephi-2026
+   50  sudo dnf install -y acl
+   51  sudo setfacl -d -m g:mephi-devs:rwX /data/mephi-2026
+   52  sudo setfacl -d -m g:curators:rX /data/mephi-2026
+   53  sudo setfacl -d -m o::--- /data/mephi-2026
+   54  sudo setfacl -m g:curators:rX /data/mephi-2026
+   55  sudo setfacl -m o::--- /data/mephi-2026
+   56  getfacl /data/mephi-2026
+   57  sudo -u user1 touch /data/mephi-2026/test-file.txt
+   58  sudo -u user1 echo "Привет от user1" > /data/mephi-2026/test-file.txt
+   59  sudo -u user1 bash -c 'echo "Привет от user1" > /data/mephi-2026/test-file.txt'
+   60  ls -l /data/mephi-2026/test-file.txt
+   61  sudo ls -l /data/mephi-2026/test-file.txt
+   62  getfacl /data/mephi-2026/test-file.txt
+   63  sudo getfacl /data/mephi-2026/test-file.txt
+   64  sudo -u user2 cat /data/mephi-2026/test-file.txt
+   65  sudo -u user2 bash -c 'echo "Привет от user2" > /data/mephi-2026/test-file
+
+   66  sudo -u user2 cat /data/mephi-2026/test-file.txt
+   67  sudo -u user2 bash -c 'echo "Привет от user2" > /data/mephi-2026/test-file.txt
+
+
+   68  sudo -u user2 cat /data/mephi-2026/test-file.txt
+   69  sudo -u user2 bash -c 'echo "Привет от user2" > /data/mephi-2026/test-file.txt
+
+
+   70  sudo -u user2 cat /data/mephi-2026/test-file.txt
+   71  sudo -u user2 bash -c 'echo "Дополнение от user2" >> /data/mephi-2026/test-file.txt'
+   72  sudo -u user2 cat /data/mephi-2026/test-file.txt
+   73  sudo -u user3 bash -c 'echo "И ещё от user3" >> /data/mephi-2026/test-file.txt'
+   74  sudo -u user2 cat /data/mephi-2026/test-file.txt
+   75  sudo -u curator1 cat /data/mephi-2026/test-file.txt
+   76  sudo -u curator1 bash -c 'echo "Попытка записи" >> /data/mephi-2026/test-file.txt'
+   77  sudo useradd testuser
+   78  sudo -u testuser cat /data/mephi-2026/test-file.txt
+   79  sudo userdel testuser
+   80  which tcpdump
+   81  sudo chmod u-s $(which tcpdump)
+   82  sudo setcap 'cap_net_raw,cap_net_admin+ep' $(which tcpdump)
+   83  getcap $(which tcpdump)
+   84  sudo -u user1 tcpdump -i lo -c 1
+   85  ip route show default
+   86  sudo -u user1 tcpdump -i enp0s1 -c 1
+   87  getenforce
+   88  sestatus
+   89  udo tee /mephi-web/index.html << 'EOF'
+<html>
+<head><title>MEPHI Web Project</title></head>
+<body>
+<h1>Добро пожаловать в проект MEPHI!</h1>
+<p>Эта страница отдаётся из директории /mephi-web</p>
+</body>
+</html>
+EOF
+
+   90  sudo tee /mephi-web/index.html << 'EOF'
+<html>
+<head><title>MEPHI Web Project</title></head>
+<body>
+<h1>Добро пожаловать в проект MEPHI!</h1>
+<p>Эта страница отдаётся из директории /mephi-web</p>
+</body>
+</html>
+EOF
+
+   91  sudo nano /etc/nginx/nginx.conf
+   92  cat /etc/nginx/nginx.conf
+   93  sudo nginx -t
+   94  sudo systemctl restart nginx
+   95  ls -Z /mephi-web/
+   96  ls -Zd /mephi-web/
+   97  curl -I http://localhost
+   98  sudo ausearch -m avc -ts recent | grep nginx
+   99  sudo cat /var/log/audit/audit.log | grep nginx | tail -5
+  100  curl -I http://localhost
+  101  sudo cat /var/log/audit/audit.log | grep nginx | tail -5
+  102  sudo semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?" 
+  103  sudo restorecon -Rv /mephi-web
+  104  ls -Z /mephi-web/
+  105  ls -Zd /mephi-web/
+  106  curl -I http://localhost
+  107  curl http://localhost
+  108  sudo usermod -s /sbin/nologin curator1
+  109  sudo usermod -s /sbin/nologin curator2
+  110  grep -E "curator1|curator2" /etc/passwd
+  111  su - curator1
+  112  sudo passwd curator1
+  113  su - curator1
+  114  grep -E "user1|tg" /etc/passwd
+  115  sudo grep -n "PASS_MAX_DAYS" /etc/login.defs
+  116  sudo sed -i 's/^PASS_MAX_DAYS\s*99999/PASS_MAX_DAYS   90/' /etc/login.defs
+  117  sudo grep -n "PASS_MAX_DAYS" /etc/login.defs
+  118  sudo chage -M 90 user1
+  119  sudo chage -M 90 user2
+  120  sudo chage -M 90 user3
+  121  sudo chage -M 90 curator1
+  122  sudo chage -M 90 curator2
+  123  sudo chage -M 90 tg
+  124  sudo chage -l user1
+  125  su - curator1
+  126  sudo passwd user1
+  127  sudo chage -l user1
+  128  sudo nano /etc/security/pwquality.conf
+  129  grep "^minlen" /etc/security/pwquality.conf
+  130  sudo sed -i 's/^#*\s*minlen\s*=\s*.*/minlen = 12/' /etc/security/pwquality.conf
+  131  grep "^minlen" /etc/security/pwquality.conf
+  132  grep "pam_pwquality" /etc/pam.d/system-auth
+  133  grep "pam_pwquality" /etc/pam.d/password-auth
+  134  sudo passwd user1
+  135  sudo chage -l user1
+  136  sudo tee /mephi-web/index.html << 'EOF'
+ello from Student: 265217
+sudo tee /mephi-web/index.html << 'EOF'
+Hello from Student: 265217
+
+EOF
+
+  137  udo restorecon -v /mephi-web/index.html
+  138  sudo restorecon -v /mephi-web/index.html
+  139  sudo chmod 644 /mephi-web/index.html
+  140  ls -lZ /mephi-web/index.html
+  141  curl http://localhost
+  142  sudo tee /mephi-web/index.html << 'EOF'
+Hello from Student: 265217
+EOF
+
+  143  curl http://localhost
+  144  sudo dnf update
+  145  history > ~/history.out
