@@ -11,7 +11,7 @@ temp rep for session work
 | Задание | Описание | Файлы |
 |---------|----------|-------|
 | 2.3 | Установка локального RPM-пакета | `dnf.out` |
-| 3.1 | Создание файловой системы ext4 | — |
+| 3.1 | Создание файловой системы ext4 | ниже |
 | 3.2 | Монтирование раздела по метке | `/etc/fstab` |
 | 4.1 | Запуск nginx с автозагрузкой | `journalctl.out` |
 | 4.2 | Журналирование nginx | `journalctl.out` |
@@ -35,4 +35,9 @@ temp rep for session work
 - **Кураторы:** curator1, curator2 — группа `curators` (GID 4444)
 - **Оболочка кураторов:** `/sbin/nologin`
 
-## Структура проекта
+<img width="468" height="337" alt="image" src="https://github.com/user-attachments/assets/8af0ea0d-acb5-4a91-a216-86eae4e497f1" />
+<img width="468" height="437" alt="image" src="https://github.com/user-attachments/assets/fcbada6c-3f47-4ff0-bb83-32fb9e7bf80c" />
+<img width="468" height="411" alt="image" src="https://github.com/user-attachments/assets/a8692401-bae1-4ec9-858e-ea0a0b27c8b6" />
+<img width="468" height="516" alt="image" src="https://github.com/user-attachments/assets/89044d1a-f26e-48de-af8f-63830a3bb236" />
+
+
